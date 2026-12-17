@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma surpresa para vocês</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Nunito+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noite:#12222b; --noite2:#1b3340; --luz:#f1e6cf; --ambar:#d9b86c; --neblina:#8fa6b0;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Nunito Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--noite);color:var(--luz);font-family:var(--sans);font-weight:300;line-height:1.6}
+
+  /* Tela de abertura */
+  #abertura{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2rem;background:radial-gradient(circle at 50% 45%,var(--noite2),var(--noite) 70%);transition:opacity 1.2s ease}
+  #abertura.some{opacity:0;pointer-events:none}
+  .brilho{width:14px;height:14px;border-radius:50%;background:var(--ambar);box-shadow:0 0 40px 14px rgba(217,184,108,.45);
+    margin-bottom:2.2rem;animation:pulsa 3.2s ease-in-out infinite}
+  @keyframes pulsa{50%{transform:scale(1.5);box-shadow:0 0 60px 22px rgba(217,184,108,.3)}}
+  #abertura h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(2rem,6vw,3.4rem);max-width:18ch}
+  #abertura p{color:var(--neblina);margin:1rem 0 2.2rem}
+  button{font:inherit;cursor:pointer}
+  #abrir{background:none;border:1px solid var(--ambar);color:var(--ambar);padding:.8rem 2.2rem;border-radius:999px;
+    font-size:1rem;letter-spacing:.04em;transition:background .3s,color .3s}
+  #abrir:hover,#abrir:focus-visible{background:var(--ambar);color:var(--noite);outline:none}
+
+  /* Conteúdo */
+  main{max-width:640px;margin:0 auto;padding:0 1.5rem}
+  .capa{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+  .capa h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.1}
+  .capa p{color:var(--neblina);margin-top:1.4rem;max-width:34ch}
+
+  figure{margin:0 0 7rem;opacity:0;transition:opacity 1.4s ease}
+  figure.vis{opacity:1}
+  figure img{display:block;width:100%;height:auto;max-height:80vh;object-fit:cover;border-radius:4px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  figure:nth-of-type(even) img{transform:rotate(.8deg)}
+  figure:nth-of-type(odd) img{transform:rotate(-.8deg)}
+  figcaption{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,4.5vw,2rem);line-height:1.35;
+    margin-top:1.8rem;padding-left:1.1rem;border-left:2px solid var(--ambar)}
+
+  .final{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding-bottom:6rem}
+  .final h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6vw,3rem);margin-bottom:1.2rem}
+  .final p{max-width:44ch;margin-bottom:1rem}
+  .final .assina{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--ambar);margin-top:1.5rem}
+
+  /* Botão de música */
+  #musica{position:fixed;top:1rem;right:1rem;z-index:10;width:44px;height:44px;border-radius:50%;
+    background:rgba(27,51,64,.85);border:1px solid var(--neblina);color:var(--luz);font-size:1.1rem}
+  #musica:focus-visible{outline:2px solid var(--ambar)}
+
+  @media (prefers-reduced-motion:reduce){
+    .brilho{animation:none} figure{transition:none;opacity:1} html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<section id="abertura">
+  <div class="brilho"></div>
+  <h1>Preparamos algo para vocês</h1>
+  <p>Toque para abrir, de preferência com o som ligado.</p>
+  <button id="abrir">Abrir surpresa</button>
+</section>
+
+<button id="musica" aria-label="Ligar ou desligar a música" title="Música">♪</button>
+<audio id="audio" src="musica.mp3" loop preload="auto"></audio>
+
+<main>
+  <section class="capa">
+    <h2>Obrigado por tudo, família.</h2>
+    <p>O ano está acabando, e queríamos guardar alguns momentos que fazem de nós o que somos.</p>
+  </section>
+
+  <div id="galeria"></div>
+
+  <section class="final">
+    <h3>Feliz fim de ano.</h3>
+    <p>Obrigado por cada abraço, cada conselho e cada vez que vocês estiveram ao meu lado sem eu precisar pedir.</p>
+    <p>Que o próximo ano seja ainda mais leve, e que a gente continue fazendo novas lembranças juntos.</p>
+    <p class="assina">Com todo o meu amor.</p>
+  </section>
+</main>
+
+<script>
+  // Fotos e frases. Para trocar uma frase, edite o texto. Os nomes das fotos
+  // estão exatamente como foram enviados ao GitHub (maiúsculas e espaços contam!).
+  const momentos = [
+    { foto: "imagem Git 1 .jpeg",  frase: "Família é o lugar onde a gente sempre pode voltar." },
+    { foto: "Imagem Git 2 .jpeg",  frase: "Com vocês, qualquer dia comum vira um dia especial." },
+    { foto: "Imagem Git 3.jpeg",   frase: "A confiança de vocês me deu coragem para seguir em frente." },
+    { foto: "Imgem Git 4.jpeg",    frase: "Juntos, tudo pesa menos." },
+    { foto: "Imagem Git 5.jpeg",   frase: "Parceria é saber que, aconteça o que acontecer, não estamos sozinhos." },
+    { foto: "imagem Git 6.jpeg",   frase: "Minha casa é onde vocês estão." },
+    { foto: "Imagem Git 7.jpeg",   frase: "Amor de família não faz barulho. Ele está nos pequenos gestos." },
+    { foto: "Imagem Git 8.jpeg",   frase: "Cada risada nossa é um presente que eu guardo com carinho." },
+    { foto: "imagem Git 9.jpeg",   frase: "Nos dias difíceis, foi o colo de vocês que me ensinou a levantar." },
+    { foto: "imagem Git 10.jpeg",  frase: "O melhor da vida cabe numa mesa cheia de gente que a gente ama." },
+    { foto: "imagem Git 11.jpeg",  frase: "Obrigado por serem meu porto seguro. Eu amo vocês." }
+  ];
+
+  const galeria = document.getElementById('galeria');
+  momentos.forEach(m => {
+    const fig = document.createElement('figure');
+    const img = document.createElement('img');
+    img.src = encodeURI(m.foto);   // cuida dos espaços nos nomes
+    img.alt = m.frase;
+    img.loading = 'lazy';
+    const cap = document.createElement('figcaption');
+    cap.textContent = m.frase;
+    fig.append(img, cap);
+    galeria.appendChild(fig);
+  });
+
+  // Revela cada foto ao aparecer na tela
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll('figure').forEach(f => obs.observe(f));
+
+  // Música
+  const audio = document.getElementById('audio');
+  const btnMusica = document.getElementById('musica');
+  audio.volume = 0.5;
+  document.getElementById('abrir').addEventListener('click', () => {
+    document.getElementById('abertura').classList.add('some');
+    audio.play().catch(() => {});  // se não houver musica.mp3, o site segue normal
+  });
+  btnMusica.addEventListener('click', () => {
+    if (audio.paused) { audio.play().catch(() => {}); btnMusica.style.opacity = 1; }
+    else { audio.pause(); btnMusica.style.opacity = .5; }
+  });
+</script>
+</body>
+</html>
